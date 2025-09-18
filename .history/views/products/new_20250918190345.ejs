@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>New Product</title>
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <h1>Add Product</h1>
+  <form action="/products" method="POST">
+    <label>Name:</label>
+    <input type="text" name="name" required><br>
+
+    <label>Address:</label>
+    <input type="text" name="address"><br>
+
+    <label>Phone:</label>
+    <input type="text" name="phone"><br>
+
+    <label>Supplier:</label>
+    <select name="supplierId">
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>"><%= s.name %></option>
+      <% }) %>
+    </select><br>
+
+    <button type="submit">Save</button>
+  </form>
+  <%- include("../partials/footer") %>
+</body>
+</html>

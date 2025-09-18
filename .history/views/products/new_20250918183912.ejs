@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>New Product</title>
+</head>
+<body>
+  <% include ../partials/header %>
+  <h1>New Product</h1>
+  <form action="/products" method="POST">
+    <label>Name:</label><br>
+    <input name="name" required><br>
+    <label>Address:</label><br>
+    <input name="address"><br>
+    <label>Phone:</label><br>
+    <input name="phone"><br>
+    <label>Supplier:</label><br>
+    <select name="supplierId" required>
+      <option value="">--Select supplier--</option>
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>"><%= s.name %></option>
+      <% }) %>
+    </select><br>
+    <button type="submit">Create</button>
+  </form>
+  <% include ../partials/footer %>
+</body>
+</html>
